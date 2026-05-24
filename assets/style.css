@@ -1,0 +1,185 @@
+/* AIDEOM-VN Elite Dashboard Styles */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* Global Variables */
+:root {
+    --bg-color-1: #0f1117;
+    --bg-color-2: #161b22;
+    --primary-color: #6366f1;
+    --accent-color: #a855f7;
+    --cyan-color: #06b6d4;
+    --glass-bg: rgba(22, 27, 34, 0.6);
+    --glass-border: rgba(99, 102, 241, 0.2);
+    --text-primary: #f0f6fc;
+    --text-secondary: #8b949e;
+}
+
+/* Base Styles */
+html, body, [class*="css"] {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color-1);
+    color: var(--text-primary);
+}
+
+/* Background Gradients */
+.stApp {
+    background: radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.08), transparent 25%);
+    background-color: var(--bg-color-1);
+    background-attachment: fixed;
+}
+
+/* Sidebar Glassmorphism */
+[data-testid="stSidebar"] {
+    background: rgba(15, 17, 23, 0.7) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid var(--glass-border);
+}
+[data-testid="stSidebar"] * {
+    color: var(--text-primary) !important;
+}
+
+/* Metric Cards - Premium Glassmorphism */
+div[data-testid="metric-container"] {
+    background: linear-gradient(135deg, rgba(22, 27, 34, 0.8), rgba(15, 17, 23, 0.9));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 1.25rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+div[data-testid="metric-container"]:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow: 0 10px 40px rgba(99, 102, 241, 0.2);
+}
+
+/* Typography Enhancements */
+h1 {
+    background: linear-gradient(90deg, #6366f1, #a855f7, #06b6d4, #6366f1);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    animation: gradient-shift 5s ease infinite;
+}
+@keyframes gradient-shift {
+    0% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+    100% { background-position: 0% center; }
+}
+
+h2, h3 {
+    color: #c9d1d9 !important;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* Buttons with Glow Effect */
+.stButton > button {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(168, 85, 247, 0.9));
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 0.6rem 1.8rem;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+}
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4);
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Sliders */
+.stSlider > div > div > div {
+    background: linear-gradient(90deg, #06b6d4, #6366f1) !important;
+}
+
+/* Modern Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    background: var(--glass-bg);
+    border-radius: 12px;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.stTabs [data-baseweb="tab"] {
+    color: var(--text-secondary);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+.stTabs [data-baseweb="tab"]:hover {
+    color: white;
+}
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, #6366f1, #a855f7) !important;
+    color: white !important;
+    box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
+}
+
+/* Expanders */
+.streamlit-expanderHeader {
+    background: var(--glass-bg);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+.streamlit-expanderHeader:hover {
+    background: rgba(99, 102, 241, 0.15);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* DataFrames styling */
+[data-testid="stDataFrame"] {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(22, 27, 34, 0.4);
+}
+
+/* Custom Scrollbar for Webkit */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0f1117; 
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.5); 
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(168, 85, 247, 0.8); 
+}
+
+/* Selectbox & Inputs */
+.stSelectbox > div > div, .stNumberInput > div > div > input {
+    background: rgba(22, 27, 34, 0.6) !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    transition: all 0.3s ease;
+}
+.stSelectbox > div > div:hover, .stNumberInput > div > div > input:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 1px #6366f1 !important;
+}
+
+/* AI Analysis Box */
+.ai-box {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.05), rgba(99, 102, 241, 0.1));
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    border-left: 4px solid #06b6d4;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+    backdrop-filter: blur(10px);
+}
